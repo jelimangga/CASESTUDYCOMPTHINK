@@ -1,3 +1,4 @@
+from gui import run_gui
 from logic import calculate_summary, check_budget_warnings, group_expenses_by_category
 from models import Wallet, format_currency
 
@@ -71,8 +72,8 @@ def print_transactions(wallet: Wallet) -> None:
         print(tx.format_row())
 
 
-def main() -> None:
-    """Run the main CLI menu for Personal Expense Tracker."""
+def run_cli() -> None:
+    """Run the CLI menu for Personal Expense Tracker."""
     print("=== PERSONAL EXPENSE TRACKER ===")
     owner_name = read_non_empty_text("Enter wallet owner name: ")
     wallet = Wallet(owner=owner_name, initial_balance=0.0)
@@ -124,6 +125,19 @@ def main() -> None:
 
             case _:
                 print("Invalid menu choice. Please enter a number from 0 to 5.")
+
+
+def main() -> None:
+    """Choose between GUI (Tkinter) and CLI menu."""
+    print("=== PERSONAL EXPENSE TRACKER ===")
+    print("1. Launch GUI (Tkinter)")
+    print("2. Launch CLI Menu")
+    mode = input("Select mode (1-2, default 1): ").strip()
+
+    if mode == "2":
+        run_cli()
+    else:
+        run_gui()
 
 
 if __name__ == "__main__":
